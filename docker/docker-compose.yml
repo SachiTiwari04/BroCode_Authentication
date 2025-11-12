@@ -1,0 +1,69 @@
+version: '3.8'
+
+services:
+  web:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - FLASK_ENV=development
+    env_file:
+      - .env
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+      blockchain:
+        condition: service_started
+    volumes:
+      - ..:/app  # Mount for dev hot-reload
+
+  db:
+    image: postgres:15
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: brocode
+      POSTGRES_USER: brocode
+      POSTGRES_PASSWORD: password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U brocode -d brocode"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7
+    ports:
+      - "6379:6379"
+
+  worker:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    command: ["celery", "-A", "tasks.celery_app.app", "worker", "--loglevel=info", "--queues=blockchain,ml"]
+    env_file:
+      - .env
+    depends_on:
+      - redis
+      - db
+      - blockchain
+
+  blockchain:
+    image: trufflesuite/ganache-cli:latest
+    ports:
+      - "8545:8545"
+    command: ["--gasLimit", "10000000", "--accounts", "10", "--defaultBalanceEther", "1000"]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://127.0.0.1:8545/ || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:

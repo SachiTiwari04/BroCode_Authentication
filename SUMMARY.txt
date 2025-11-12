@@ -1,0 +1,53 @@
+# BroCode Add-Ons Summary
+
+## What Was Added
+
+All new infrastructure lives in these folders:
+- `/database/`: Postgres models, migrations, session factory, seed script
+- `/blockchain/`: Solidity audit contract, deploy script, on-chain anchoring utilities
+- `/tasks/`: Celery app, worker entrypoint, blockchain and retrain tasks
+- `/auth/`: JWT utilities and optional blueprint example
+- `/extensions/`: Extended API routes and registration helper
+- `/docker/`: Dockerfile, docker-compose.yml, .env.example, Makefile
+- `/tests/`: Pytest tests for DB, blockchain, Celery, endpoints
+- `/.github/workflows/`: CI workflow with Postgres + Redis
+- `/README_ADDONS.md`: Full setup and usage guide
+
+## How to Opt-In
+
+To enable the extensions without modifying existing code:
+
+1. Add this to the end of your `app.py`:
+   ```python
+   from extensions.register_addons import register_all
+   register_all(app)
+   ```
+
+2. Run the stack with Docker:
+   ```bash
+   cd docker
+   make up
+   ```
+
+3. Deploy the blockchain contract:
+   ```bash
+   docker-compose -f docker/docker-compose.yml exec web python -m blockchain.deploy_contract
+   ```
+
+4. Run migrations:
+   ```bash
+   docker-compose -f docker/docker-compose.yml exec web alembic -c database/migrations/alembic.ini upgrade head
+   ```
+
+5. Test the extended API at `/ext/score` (see README for curl example).
+
+## New Endpoints (After Opt-In)
+
+- `POST /ext/score`: Wraps original `/api/score`, adds DB logging, async blockchain anchoring
+- `POST /ext/enroll`: Creates enrollment request, enqueues retrain task
+
+## No Changes to Original Files
+
+- All existing code (app.py, templates, static, models) remains untouched
+- Original app runs unchanged on http://localhost:8000
+- Add-ons are purely opt-in and non-intrusive

@@ -1,0 +1,721 @@
+/* ============================================================================
+   BROCODE BEHAVIORAL AUTHENTICATION - CYBER AESTHETIC STYLESHEET
+   Futuristic Terminal UI with Complete Hover Effects
+   ============================================================================ */
+
+/* ============================================================================
+   CSS VARIABLES & COLOR PALETTE
+   ============================================================================ */
+:root {
+    --color-bg: #050505;
+    --color-primary: #00FFFF;
+    --color-secondary: #FF00A0;
+    --color-warning: #FF3300;
+    --color-success: #00FF88;
+    --color-amber: #FFB800;
+    --color-text: #E0E0E0;
+    --color-text-dim: #808080;
+    
+    --font-mono: 'Fira Code', 'Courier New', monospace;
+    
+    --glow-primary: 0 0 10px rgba(0, 255, 255, 0.5),
+                    0 0 20px rgba(0, 255, 255, 0.3),
+                    0 0 30px rgba(0, 255, 255, 0.2);
+    
+    --glow-secondary: 0 0 10px rgba(255, 0, 160, 0.5),
+                      0 0 20px rgba(255, 0, 160, 0.3);
+    
+    --glow-warning: 0 0 10px rgba(255, 51, 0, 0.6),
+                    0 0 20px rgba(255, 51, 0, 0.4);
+    
+    --transition-fast: 0.2s ease;
+    --transition-medium: 0.4s ease;
+}
+
+/* ============================================================================
+   GLOBAL RESET & BASE STYLES
+   ============================================================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-mono);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    overflow-x: hidden;
+    line-height: 1.6;
+    position: relative;
+}
+
+/* ============================================================================
+   SCANLINE ANIMATION EFFECT
+   ============================================================================ */
+.scanline {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        to bottom,
+        transparent 50%,
+        rgba(0, 255, 255, 0.03) 51%
+    );
+    background-size: 100% 4px;
+    pointer-events: none;
+    z-index: 9999;
+    animation: scanline-move 8s linear infinite;
+}
+
+@keyframes scanline-move {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(100%); }
+}
+
+/* ============================================================================
+   MAIN CONTAINER
+   ============================================================================ */
+.main-container {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+/* ============================================================================
+   CYBER HEADER
+   ============================================================================ */
+.cyber-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 30px;
+    background: linear-gradient(135deg, rgba(0, 255, 255, 0.05), rgba(255, 0, 160, 0.05));
+    border: 2px solid var(--color-primary);
+    border-radius: 4px;
+    box-shadow: var(--glow-primary);
+    margin-bottom: 30px;
+    position: relative;
+    overflow: hidden;
+}
+
+.cyber-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.1), transparent);
+    animation: header-shine 3s infinite;
+}
+
+@keyframes header-shine {
+    0% { left: -100%; }
+    100% { left: 200%; }
+}
+
+.header-title {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.glitch {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: var(--color-primary);
+    text-shadow: var(--glow-primary);
+    position: relative;
+    animation: glitch-text 5s infinite;
+}
+
+@keyframes glitch-text {
+    0%, 90%, 100% { transform: translate(0); }
+    91% { transform: translate(-2px, 2px); }
+    92% { transform: translate(2px, -2px); }
+    93% { transform: translate(-2px, -2px); }
+    94% { transform: translate(2px, 2px); }
+}
+
+.header-subtitle {
+    font-size: 0.9rem;
+    color: var(--color-text-dim);
+    letter-spacing: 2px;
+}
+
+.header-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.85rem;
+    color: var(--color-success);
+    text-transform: uppercase;
+}
+
+.status-indicator {
+    width: 12px;
+    height: 12px;
+    background: var(--color-success);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--color-success);
+    animation: pulse-indicator 2s infinite;
+}
+
+@keyframes pulse-indicator {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+/* ============================================================================
+   DASHBOARD GRID LAYOUT (3 COLUMNS)
+   ============================================================================ */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 25% 50% 25%;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+/* ============================================================================
+   PANEL STYLES (HOLOGRAPHIC BORDERS)
+   ============================================================================ */
+.panel {
+    background: rgba(0, 255, 255, 0.02);
+    border: 1px solid rgba(0, 255, 255, 0.3);
+    border-radius: 4px;
+    padding: 20px;
+    box-shadow: inset 0 0 20px rgba(0, 255, 255, 0.05),
+                0 0 15px rgba(0, 255, 255, 0.1);
+    position: relative;
+    transition: var(--transition-medium);
+}
+
+.panel:hover {
+    border-color: rgba(0, 255, 255, 0.6);
+    box-shadow: inset 0 0 30px rgba(0, 255, 255, 0.08),
+                0 0 25px rgba(0, 255, 255, 0.2);
+}
+
+.panel-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+}
+
+.panel-icon {
+    color: var(--color-primary);
+    font-size: 1.2rem;
+    text-shadow: var(--glow-primary);
+}
+
+.panel-header h2 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* ============================================================================
+   LEFT PANEL: CONSOLE LOG
+   ============================================================================ */
+.console-log {
+    height: 500px;
+    overflow-y: auto;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(0, 255, 255, 0.2);
+    border-radius: 4px;
+    font-size: 0.85rem;
+}
+
+.console-log::-webkit-scrollbar {
+    width: 8px;
+}
+
+.console-log::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.console-log::-webkit-scrollbar-thumb {
+    background: var(--color-primary);
+    border-radius: 4px;
+    box-shadow: 0 0 5px var(--color-primary);
+}
+
+.log-entry {
+    padding: 5px 0;
+    color: var(--color-text-dim);
+    border-bottom: 1px solid rgba(0, 255, 255, 0.05);
+    transition: var(--transition-fast);
+}
+
+.log-entry:hover {
+    color: var(--color-primary);
+    background: rgba(0, 255, 255, 0.05);
+    padding-left: 10px;
+}
+
+.log-entry.success {
+    color: var(--color-success);
+}
+
+.log-entry.warning {
+    color: var(--color-amber);
+}
+
+.log-entry.error {
+    color: var(--color-warning);
+}
+
+/* ============================================================================
+   CENTER PANEL: CIRCULAR GAUGE
+   ============================================================================ */
+.gauge-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 30px 0;
+}
+
+.circular-gauge {
+    width: 250px;
+    height: 250px;
+    filter: drop-shadow(0 0 20px rgba(0, 255, 255, 0.3));
+}
+
+.gauge-text {
+    font-size: 2.5rem;
+    font-weight: bold;
+    fill: var(--color-primary);
+    font-family: var(--font-mono);
+}
+
+#gaugeProgress {
+    transition: stroke 0.5s ease, stroke-dashoffset 0.5s ease;
+}
+
+/* ============================================================================
+   STATUS MESSAGE
+   ============================================================================ */
+.status-message {
+    text-align: center;
+    padding: 15px;
+    margin: 20px 0;
+    background: rgba(0, 255, 255, 0.05);
+    border: 1px solid var(--color-primary);
+    border-radius: 4px;
+    transition: var(--transition-medium);
+}
+
+.status-text {
+    font-size: 1rem;
+    color: var(--color-primary);
+    text-shadow: var(--glow-primary);
+    letter-spacing: 1px;
+    font-weight: 600;
+}
+
+.status-message.warning {
+    background: rgba(255, 184, 0, 0.05);
+    border-color: var(--color-amber);
+}
+
+.status-message.warning .status-text {
+    color: var(--color-amber);
+    text-shadow: 0 0 10px rgba(255, 184, 0, 0.5);
+}
+
+.status-message.danger {
+    background: rgba(255, 51, 0, 0.05);
+    border-color: var(--color-warning);
+}
+
+.status-message.danger .status-text {
+    color: var(--color-warning);
+    text-shadow: var(--glow-warning);
+}
+
+/* ============================================================================
+   INPUT CONTAINER & CYBER INPUT (WITH HOVER EFFECTS)
+   ============================================================================ */
+.input-container {
+    margin-top: 30px;
+}
+
+.input-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    color: var(--color-primary);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.label-icon {
+    font-size: 1.2rem;
+}
+
+.cyber-input {
+    width: 100%;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.6);
+    border: 2px solid rgba(0, 255, 255, 0.3);
+    border-radius: 4px;
+    color: var(--color-text);
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    resize: vertical;
+    outline: none;
+    transition: var(--transition-fast);
+}
+
+/* HOVER EFFECT: Input Field */
+.cyber-input:hover {
+    border-color: rgba(0, 255, 255, 0.6);
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.2);
+}
+
+/* FOCUS EFFECT: Input Field */
+.cyber-input:focus {
+    border-color: var(--color-primary);
+    box-shadow: var(--glow-primary);
+    background: rgba(0, 0, 0, 0.8);
+}
+
+.input-stats {
+    margin-top: 10px;
+    font-size: 0.8rem;
+    color: var(--color-text-dim);
+    text-align: right;
+}
+
+/* ============================================================================
+   RIGHT PANEL: PCA PLOT
+   ============================================================================ */
+.pca-plot-container {
+    position: relative;
+}
+
+#pcaCanvas {
+    width: 100%;
+    height: auto;
+    border: 1px solid rgba(0, 255, 255, 0.2);
+    border-radius: 4px;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.plot-legend {
+    margin-top: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.85rem;
+    color: var(--color-text-dim);
+}
+
+.legend-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    box-shadow: 0 0 8px currentColor;
+}
+
+.legend-dot.normal {
+    background: var(--color-secondary);
+}
+
+.legend-dot.current {
+    background: var(--color-primary);
+}
+
+/* ============================================================================
+   CYBER BUTTON (WITH HOVER EFFECTS)
+   ============================================================================ */
+.cyber-button {
+    padding: 12px 30px;
+    background: rgba(0, 255, 255, 0.1);
+    border: 2px solid var(--color-primary);
+    border-radius: 4px;
+    color: var(--color-primary);
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: var(--transition-fast);
+    position: relative;
+    overflow: hidden;
+}
+
+/* HOVER EFFECT: Button */
+.cyber-button:hover {
+    background: rgba(0, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.8);
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.4),
+                inset 0 0 20px rgba(0, 255, 255, 0.1);
+    color: #FFFFFF;
+    transform: translateY(-2px);
+}
+
+.cyber-button:active {
+    transform: translateY(0);
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+}
+
+.cyber-button::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.cyber-button:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+/* ============================================================================
+   MODAL (MEDIUM RISK)
+   ============================================================================ */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    backdrop-filter: blur(5px);
+    transition: opacity var(--transition-medium);
+}
+
+.modal.hidden {
+    display: none;
+    opacity: 0;
+}
+
+.modal-content {
+    background: rgba(5, 5, 5, 0.95);
+    border: 2px solid var(--color-amber);
+    border-radius: 8px;
+    padding: 40px;
+    max-width: 500px;
+    text-align: center;
+    box-shadow: 0 0 40px rgba(255, 184, 0, 0.4);
+    animation: modal-appear 0.3s ease;
+}
+
+@keyframes modal-appear {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.modal-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.warning-icon {
+    font-size: 2.5rem;
+    color: var(--color-amber);
+    text-shadow: 0 0 15px rgba(255, 184, 0, 0.6);
+}
+
+.modal-header h3 {
+    font-size: 1.3rem;
+    color: var(--color-amber);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.modal-text {
+    font-size: 1rem;
+    color: var(--color-text);
+    margin-bottom: 30px;
+    line-height: 1.8;
+}
+
+/* ============================================================================
+   LOCKOUT OVERLAY (HIGH RISK)
+   ============================================================================ */
+.lockout-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 0, 0, 0.15);
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 20000;
+    animation: lockout-flash 0.5s ease;
+}
+
+.lockout-overlay.hidden {
+    display: none;
+}
+
+@keyframes lockout-flash {
+    0%, 100% { background: rgba(255, 0, 0, 0.15); }
+    50% { background: rgba(255, 0, 0, 0.3); }
+}
+
+.lockout-content {
+    text-align: center;
+    padding: 60px;
+    background: rgba(5, 5, 5, 0.95);
+    border: 3px solid var(--color-warning);
+    border-radius: 8px;
+    box-shadow: 0 0 60px rgba(255, 51, 0, 0.6);
+    animation: lockout-appear 0.4s ease;
+}
+
+@keyframes lockout-appear {
+    from {
+        opacity: 0;
+        transform: scale(0.7) rotate(-5deg);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+.lockout-icon {
+    font-size: 5rem;
+    color: var(--color-warning);
+    text-shadow: var(--glow-warning);
+    margin-bottom: 20px;
+    animation: lockout-pulse 1s infinite;
+}
+
+@keyframes lockout-pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.lockout-title {
+    font-size: 2rem;
+    color: var(--color-warning);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+    text-shadow: var(--glow-warning);
+}
+
+.lockout-message {
+    font-size: 1.5rem;
+    color: var(--color-text);
+    margin-bottom: 30px;
+}
+
+.lockout-details {
+    font-size: 1rem;
+    color: var(--color-text-dim);
+    line-height: 1.8;
+}
+
+.lockout-details p {
+    margin: 5px 0;
+}
+
+/* ============================================================================
+   FOOTER
+   ============================================================================ */
+.cyber-footer {
+    padding: 20px;
+    text-align: center;
+    border-top: 1px solid rgba(0, 255, 255, 0.2);
+    margin-top: 30px;
+}
+
+.footer-info {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    font-size: 0.85rem;
+    color: var(--color-text-dim);
+}
+
+.footer-info span {
+    transition: var(--transition-fast);
+}
+
+.footer-info span:hover {
+    color: var(--color-primary);
+}
+
+/* ============================================================================
+   RESPONSIVE DESIGN
+   ============================================================================ */
+@media (max-width: 1200px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .console-log {
+        height: 300px;
+    }
+}
+
+/* ============================================================================
+   UTILITY CLASSES
+   ============================================================================ */
+.hidden {
+    display: none !important;
+}
+
+.text-primary {
+    color: var(--color-primary);
+}
+
+.text-warning {
+    color: var(--color-amber);
+}
+
+.text-danger {
+    color: var(--color-warning);
+}
+
+.text-success {
+    color: var(--color-success);
+}
