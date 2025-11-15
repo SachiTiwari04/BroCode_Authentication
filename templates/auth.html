@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BROCODE // AUTHENTICATION</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <style>
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #0a0a0a;
+            padding: 20px;
+        }
+
+        .auth-box {
+            background: rgba(0, 20, 40, 0.9);
+            border: 2px solid #00ffff;
+            border-radius: 10px;
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.3);
+        }
+
+        .auth-title {
+            font-family: 'Courier New', monospace;
+            color: #00ffff;
+            font-size: 32px;
+            text-align: center;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px #00ffff;
+        }
+
+        .auth-subtitle {
+            text-align: center;
+            color: #888;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .tab-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 12px;
+            background: transparent;
+            border: 1px solid #00ffff;
+            color: #00ffff;
+            cursor: pointer;
+            font-family: 'Courier New', monospace;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            background: #00ffff;
+            color: #000;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            color: #00ffff;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid #00ffff;
+            color: #fff;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+        }
+
+        .form-input:focus {
+            outline: none;
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+        }
+
+        .webcam-container {
+            position: relative;
+            width: 100%;
+            max-width: 640px;
+            margin: 0 auto;
+            background: #000;
+            border: 2px solid #00ffff;
+            margin-bottom: 20px;
+            overflow: hidden;
+            aspect-ratio: 4 / 3;  /* Maintain proper 4:3 aspect ratio */
+        }
+
+        #webcam, video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;  /* Maintain aspect ratio without distortion */
+            background: #000;
+        }
+
+        .webcam-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 200px;
+            height: 200px;
+            border: 2px dashed #00ffff;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .webcam-status {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.8);
+            padding: 8px 16px;
+            color: #00ffff;
+            font-size: 12px;
+            border: 1px solid #00ffff;
+        }
+
+        .captured-face {
+            display: none;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;  /* Maintain aspect ratio */
+            border: 2px solid #00ff00;
+            background: #000;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #00ffff;
+            background: transparent;
+            color: #00ffff;
+            cursor: pointer;
+            font-family: 'Courier New', monospace;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            background: #00ffff;
+            color: #000;
+        }
+
+        .btn-primary {
+            background: #00ffff;
+            color: #000;
+            font-weight: bold;
+        }
+
+        .btn-primary:hover {
+            background: #00cccc;
+        }
+
+        .alert {
+            padding: 12px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .alert-error {
+            background: rgba(255, 0, 0, 0.2);
+            border: 1px solid #ff0000;
+            color: #ff0000;
+        }
+
+        .alert-success {
+            background: rgba(0, 255, 0, 0.2);
+            border: 1px solid #00ff00;
+            color: #00ff00;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="scanline"></div>
+
+    <div class="auth-container">
+        <div class="auth-box">
+            <h1 class="auth-title">BROCODE</h1>
+            <p class="auth-subtitle">// BEHAVIORAL + FACIAL AUTHENTICATION</p>
+
+            <div class="tab-buttons">
+                <button class="tab-btn active" onclick="switchTab('login')">LOGIN</button>
+                <button class="tab-btn" onclick="switchTab('register')">REGISTER</button>
+            </div>
+
+            <div id="alertBox" class="hidden"></div>
+
+            <!-- Login Form -->
+            <div id="loginForm">
+                <div class="form-group">
+                    <label class="form-label">USERNAME</label>
+                    <input type="text" id="loginUsername" class="form-input" placeholder="Enter username">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">PASSWORD</label>
+                    <input type="password" id="loginPassword" class="form-input" placeholder="Enter password">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">FACE VERIFICATION</label>
+                    <div class="webcam-container">
+                        <video id="loginWebcam" autoplay playsinline></video>
+                        <img id="loginCaptured" class="captured-face">
+                        <div class="webcam-overlay"></div>
+                        <div class="webcam-status">Position your face in the circle</div>
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn" onclick="captureLoginFace()">CAPTURE FACE</button>
+                    <button class="btn" onclick="retakeLoginFace()">RETAKE</button>
+                </div>
+
+                <button class="btn btn-primary" onclick="handleLogin()">LOGIN</button>
+            </div>
+
+            <!-- Register Form -->
+            <div id="registerForm" class="hidden">
+                <div class="form-group">
+                    <label class="form-label">USERNAME</label>
+                    <input type="text" id="registerUsername" class="form-input" placeholder="Choose username">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">PASSWORD</label>
+                    <input type="password" id="registerPassword" class="form-input" placeholder="Choose password">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">REGISTER YOUR FACE</label>
+                    <div class="webcam-container">
+                        <video id="registerWebcam" autoplay playsinline></video>
+                        <img id="registerCaptured" class="captured-face">
+                        <div class="webcam-overlay"></div>
+                        <div class="webcam-status">Position your face in the circle</div>
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn" onclick="captureRegisterFace()">CAPTURE FACE</button>
+                    <button class="btn" onclick="retakeRegisterFace()">RETAKE</button>
+                </div>
+
+                <button class="btn btn-primary" onclick="handleRegister()">REGISTER</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let loginStream = null;
+        let registerStream = null;
+        let loginFaceData = null;
+        let registerFaceData = null;
+
+        // Initialize webcam on page load
+        window.onload = () => {
+            initializeLoginWebcam();
+        };
+
+        function switchTab(tab) {
+            const loginForm = document.getElementById('loginForm');
+            const registerForm = document.getElementById('registerForm');
+            const tabs = document.querySelectorAll('.tab-btn');
+
+            tabs.forEach(t => t.classList.remove('active'));
+
+            if (tab === 'login') {
+                loginForm.classList.remove('hidden');
+                registerForm.classList.add('hidden');
+                tabs[0].classList.add('active');
+                stopRegisterWebcam();
+                initializeLoginWebcam();
+            } else {
+                loginForm.classList.add('hidden');
+                registerForm.classList.remove('hidden');
+                tabs[1].classList.add('active');
+                stopLoginWebcam();
+                initializeRegisterWebcam();
+            }
+
+            clearAlert();
+        }
+
+        async function initializeLoginWebcam() {
+            try {
+                loginStream = await navigator.mediaDevices.getUserMedia({ video: true });
+                document.getElementById('loginWebcam').srcObject = loginStream;
+            } catch (err) {
+                showAlert('Camera access denied: ' + err.message, 'error');
+            }
+        }
+
+        async function initializeRegisterWebcam() {
+            try {
+                registerStream = await navigator.mediaDevices.getUserMedia({ video: true });
+                document.getElementById('registerWebcam').srcObject = registerStream;
+            } catch (err) {
+                showAlert('Camera access denied: ' + err.message, 'error');
+            }
+        }
+
+        function stopLoginWebcam() {
+            if (loginStream) {
+                loginStream.getTracks().forEach(track => track.stop());
+                loginStream = null;
+            }
+        }
+
+        function stopRegisterWebcam() {
+            if (registerStream) {
+                registerStream.getTracks().forEach(track => track.stop());
+                registerStream = null;
+            }
+        }
+
+        function captureLoginFace() {
+            const video = document.getElementById('loginWebcam');
+            const canvas = document.createElement('canvas');
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(video, 0, 0);
+
+            loginFaceData = canvas.toDataURL('image/jpeg');
+
+            document.getElementById('loginCaptured').src = loginFaceData;
+            document.getElementById('loginCaptured').style.display = 'block';
+            document.getElementById('loginWebcam').style.display = 'none';
+
+            showAlert('Face captured successfully!', 'success');
+        }
+
+        function retakeLoginFace() {
+            loginFaceData = null;
+            document.getElementById('loginCaptured').style.display = 'none';
+            document.getElementById('loginWebcam').style.display = 'block';
+            clearAlert();
+        }
+
+        function captureRegisterFace() {
+            const video = document.getElementById('registerWebcam');
+            const canvas = document.createElement('canvas');
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(video, 0, 0);
+
+            registerFaceData = canvas.toDataURL('image/jpeg');
+
+            document.getElementById('registerCaptured').src = registerFaceData;
+            document.getElementById('registerCaptured').style.display = 'block';
+            document.getElementById('registerWebcam').style.display = 'none';
+
+            showAlert('Face captured successfully!', 'success');
+        }
+
+        function retakeRegisterFace() {
+            registerFaceData = null;
+            document.getElementById('registerCaptured').style.display = 'none';
+            document.getElementById('registerWebcam').style.display = 'block';
+            clearAlert();
+        }
+
+        async function handleLogin() {
+            const username = document.getElementById('loginUsername').value;
+            const password = document.getElementById('loginPassword').value;
+
+            if (!username || !password) {
+                showAlert('Please enter username and password', 'error');
+                return;
+            }
+
+            if (!loginFaceData) {
+                showAlert('Please capture your face', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        username,
+                        password,
+                        face_image: loginFaceData
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showAlert('Login successful! Redirecting...', 'success');
+                    stopLoginWebcam();
+                    setTimeout(() => {
+                        window.location.href = '/dashboard';
+                    }, 1500);
+                } else {
+                    showAlert(data.error || 'Login failed', 'error');
+                }
+            } catch (err) {
+                showAlert('Error: ' + err.message, 'error');
+            }
+        }
+
+        async function handleRegister() {
+            const username = document.getElementById('registerUsername').value;
+            const password = document.getElementById('registerPassword').value;
+
+            if (!username || !password) {
+                showAlert('Please enter username and password', 'error');
+                return;
+            }
+
+            if (!registerFaceData) {
+                showAlert('Please capture your face', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        username,
+                        password,
+                        face_image: registerFaceData
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showAlert('Registration successful! Please login.', 'success');
+                    setTimeout(() => {
+                        switchTab('login');
+                        document.getElementById('loginUsername').value = username;
+                    }, 1500);
+                } else {
+                    showAlert(data.error || 'Registration failed', 'error');
+                }
+            } catch (err) {
+                showAlert('Error: ' + err.message, 'error');
+            }
+        }
+
+        function showAlert(message, type) {
+            const alertBox = document.getElementById('alertBox');
+            alertBox.textContent = message;
+            alertBox.className = `alert alert-${type}`;
+            alertBox.classList.remove('hidden');
+        }
+
+        function clearAlert() {
+            const alertBox = document.getElementById('alertBox');
+            alertBox.classList.add('hidden');
+        }
+
+        // Clean up webcam on page unload
+        window.addEventListener('beforeunload', () => {
+            stopLoginWebcam();
+            stopRegisterWebcam();
+        });
+    </script>
+</body>
+</html>

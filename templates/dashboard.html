@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BROCODE // BEHAVIORAL AUTH PROTOCOL</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <!-- Scanline Effect Overlay -->
+    <div class="scanline"></div>
+    
+    <!-- Main Container -->
+    <div class="main-container">
+        
+        <!-- Header -->
+        <header class="cyber-header">
+            <div class="header-title">
+                <span class="glitch" data-text="BROCODE">BROCODE</span>
+                <span class="header-subtitle">// CONTINUOUS BEHAVIORAL AUTHENTICATION</span>
+            </div>
+            <div class="header-status" id="systemStatus">
+                <span class="status-indicator"></span>
+                <span>SYSTEM ACTIVE</span>
+            </div>
+        </header>
+
+        <!-- Three Column Grid Layout -->
+        <div class="dashboard-grid">
+            
+            <!-- LEFT PANEL: Data Stream Log -->
+            <div class="panel panel-left">
+                <div class="panel-header">
+                    <span class="panel-icon">▸</span>
+                    <h2>DATA STREAM LOG</h2>
+                </div>
+                <div class="console-log" id="dataLog">
+                    <div class="log-entry">[INIT] System initialized...</div>
+                    <div class="log-entry">[READY] Awaiting behavioral input...</div>
+                </div>
+            </div>
+
+            <!-- CENTER PANEL: Risk Meter & Input -->
+            <div class="panel panel-center">
+                <div class="panel-header">
+                    <span class="panel-icon">◉</span>
+                    <h2>FUSION ANOMALY SCORE</h2>
+                </div>
+                
+                <!-- Circular Gauge -->
+                <div class="gauge-container">
+                    <svg class="circular-gauge" viewBox="0 0 200 200">
+                        <!-- Background Circle -->
+                        <circle cx="100" cy="100" r="80" 
+                                fill="none" 
+                                stroke="rgba(0, 255, 255, 0.1)" 
+                                stroke-width="12"/>
+                        <!-- Progress Circle -->
+                        <circle id="gaugeProgress" 
+                                cx="100" cy="100" r="80" 
+                                fill="none" 
+                                stroke="#00FFFF" 
+                                stroke-width="12"
+                                stroke-linecap="round"
+                                stroke-dasharray="502.65"
+                                stroke-dashoffset="502.65"
+                                transform="rotate(-90 100 100)"/>
+                        <!-- Center Text -->
+                        <text id="gaugeText" 
+                              x="100" y="100" 
+                              text-anchor="middle" 
+                              dominant-baseline="middle"
+                              class="gauge-text">0.00</text>
+                    </svg>
+                </div>
+
+                <!-- Status Message -->
+                <div class="status-message" id="statusMessage">
+                    <span class="status-text">BROCODE ACCEPTED // CONTINUOUS AUTH ACTIVE</span>
+                </div>
+
+                <!-- Difficulty Modes -->
+                <div id="modeControls" style="display:flex; gap:10px; justify-content:center; margin:10px 0 0 0;">
+                    <button id="modeRelaxed" class="cyber-button">Relaxed</button>
+                    <button id="modeNormal" class="cyber-button">Normal</button>
+                    <button id="modeStrict" class="cyber-button">Strict</button>
+                </div>
+
+                <!-- Enrollment / Authentication Controls -->
+                <div id="authControls" style="display:flex; gap:10px; justify-content:center; margin:10px 0;">
+                    <button id="enrollBtn" class="cyber-button">Enroll My Pattern</button>
+                    <button id="authBtn" class="cyber-button">Authenticate</button>
+                </div>
+
+                <!-- Active Input Field -->
+                <div class="input-container">
+                    <label for="behaviorInput" class="input-label">
+                        <span class="label-icon">⌨</span> ACTIVE MONITORING ZONE
+                    </label>
+                    <textarea 
+                        id="behaviorInput" 
+                        class="cyber-input" 
+                        placeholder="Type naturally... Your behavioral signature is being analyzed in real-time."
+                        rows="6"></textarea>
+                    <div class="input-stats">
+                        <span id="charCount">0</span> characters | 
+                        <span id="keystrokeCount">0</span> keystrokes | 
+                        <span id="mouseEvents">0</span> mouse events
+                    </div>
+                    <!-- Live Typing Stats -->
+                    <div id="typingStats" class="status-message" style="margin-top:12px;">
+                        <span class="status-text">
+                            Speed: <span id="statTypingSpeed">0.0</span> keys/s |
+                            Dwell: <span id="statAvgDwell">0</span> ms |
+                            Flight: <span id="statAvgFlight">0</span> ms |
+                            Confidence: <span id="statConfidence">100%</span>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT PANEL: Behavioral Fingerprint (PCA Plot) -->
+            <div class="panel panel-right">
+                <div class="panel-header">
+                    <span class="panel-icon">◈</span>
+                    <h2>BEHAVIORAL FINGERPRINT</h2>
+                </div>
+                <div class="pca-plot-container">
+                    <canvas id="pcaCanvas" width="400" height="400"></canvas>
+                    <div class="plot-legend">
+                        <div class="legend-item">
+                            <span class="legend-dot normal"></span>
+                            <span>Normal Profile</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-dot current"></span>
+                            <span>Current Session</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <footer class="cyber-footer">
+            <div class="footer-info">
+                <span>ML MODEL: Isolation Forest + PCA</span>
+                <span>|</span>
+                <span>SENSORS: Keystroke + Mouse + Scroll</span>
+                <span>|</span>
+                <span id="updateRate">UPDATE: 5.0s</span>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Medium Risk Modal (Hidden by default) -->
+    <div id="mediumRiskModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="warning-icon">⚠</span>
+                <h3>BEHAVIORAL ANOMALY DETECTED</h3>
+            </div>
+            <p class="modal-text">
+                Your typing pattern deviates from your established profile.
+                Please verify your identity to continue.
+            </p>
+            <button id="reAuthButton" class="cyber-button">
+                RE-AUTHENTICATE
+            </button>
+        </div>
+    </div>
+    
+    <!-- Enrollment Wizard Modal -->
+    <div id="enrollModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="warning-icon">⌨</span>
+                <h3>ENROLL YOUR TYPING PATTERN</h3>
+            </div>
+            <p class="modal-text">Type the phrase exactly 5 times to build your baseline.</p>
+            <div class="input-container">
+                <div id="enrollPhrase" class="status-message"><span class="status-text">BROCODE-VERIFY</span></div>
+                <input id="enrollInput" class="cyber-input" type="text" placeholder="Type the phrase here..." />
+                <div class="input-stats">
+                    <span>Sample: <span id="enrollStep">0</span>/5</span> |
+                    <span id="enrollHint">Exact match required</span>
+                </div>
+            </div>
+            <div class="modal-actions" style="margin-top: 20px; display: flex; gap: 12px; justify-content: center;">
+                <button id="enrollCancel" class="cyber-button">Cancel</button>
+                <button id="enrollStart" class="cyber-button">Start</button>
+                <button id="enrollSave" class="cyber-button" disabled>Save Sample</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Authentication Modal -->
+    <div id="authModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="warning-icon">◉</span>
+                <h3>AUTHENTICATE</h3>
+            </div>
+            <p class="modal-text">Type your enrolled phrase to verify your identity.</p>
+            <div class="input-container">
+                <div id="authPhrase" class="status-message"><span class="status-text">BROCODE-VERIFY</span></div>
+                <input id="authInput" class="cyber-input" type="text" placeholder="Type the phrase here..." />
+                <div class="input-stats">
+                    <span id="authHint">Exact match required</span>
+                </div>
+            </div>
+            <div class="modal-actions" style="margin-top: 20px; display: flex; gap: 12px; justify-content: center;">
+                <button id="authCancel" class="cyber-button">Cancel</button>
+                <button id="authStart" class="cyber-button">Start</button>
+                <button id="authVerify" class="cyber-button" disabled>Verify</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Re-Authentication Challenge Modal -->
+    <div id="challengeModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="warning-icon">⚠</span>
+                <h3>RE-AUTHENTICATION CHALLENGE</h3>
+            </div>
+            <p class="modal-text">Type the phrase exactly as shown to resume your session.</p>
+            <div class="input-container">
+                <div id="challengePhrase" class="status-message"><span class="status-text">BROCODE-VERIFY</span></div>
+                <input id="challengeInput" class="cyber-input" type="text" placeholder="Type the phrase here..." />
+                <div class="input-stats">
+                    <span id="challengeProgress">0/2 verified windows</span> |
+                    <span id="challengeTimer">30s</span>
+                </div>
+            </div>
+            <div class="modal-actions" style="margin-top: 20px; display: flex; gap: 12px; justify-content: center;">
+                <button id="challengeCancel" class="cyber-button">Cancel</button>
+                <button id="challengeStart" class="cyber-button">Start</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- High Risk Lockout Overlay (Hidden by default) -->
+    <div id="lockoutOverlay" class="lockout-overlay hidden">
+        <div class="lockout-content">
+            <div class="lockout-icon">⛔</div>
+            <h1 class="lockout-title">ACCESS PROTOCOL VIOLATED</h1>
+            <p class="lockout-message">SESSION TERMINATED</p>
+            <div class="lockout-details">
+                <p>Anomaly Score: <span id="lockoutScore">0.00</span></p>
+                <p>Behavioral signature mismatch detected</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <script src="{{ url_for('static', filename='behavioral_popup.js') }}"></script>
+    <script>
+        // Show behavioral learning popup after page load
+        window.addEventListener('load', () => {
+            // Show popup after 2 seconds
+            setTimeout(() => {
+                if (window.showBehavioralPopup) {
+                    window.showBehavioralPopup();
+                }
+            }, 2000);
+        });
+    </script>
+</body>
+</html>

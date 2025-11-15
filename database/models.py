@@ -22,7 +22,12 @@ class User(Base):
 
     id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     username = Column(String, unique=True, nullable=False)
+    password_hash = Column(String, nullable=False)
+    face_encoding = Column(JSONB, nullable=True)  # Store face encoding as JSON
+    face_photo_path = Column(String, nullable=True)  # Path to stored face photo
+    behavioral_profile = Column(JSONB, nullable=True)  # Store learned behavioral patterns
     created_at = Column(DateTime, server_default=text("CURRENT_TIMESTAMP"), nullable=False)
+    last_login = Column(DateTime, nullable=True)
 
     requests = relationship("Request", back_populates="user")
 

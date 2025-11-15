@@ -855,13 +855,13 @@ function escalateLockout(reason = 'Challenge failed') {
     REAUTH.active = false;
     elements.challengeModal.classList.add('hidden');
     addLogEntry(`[LOCKOUT] ${reason}`, 'error');
-    // Show lockout for 10s, then allow retry
+    // Show lockout for 10s, then hide it (no auto-retry)
     elements.lockoutScore.textContent = '—';
     elements.lockoutOverlay.classList.remove('hidden');
     setTimeout(() => {
         elements.lockoutOverlay.classList.add('hidden');
-        // After lockout, show challenge again for retry
-        openChallengeModal();
+        // User can manually retry via the medium risk modal
+        elements.mediumRiskModal.classList.remove('hidden');
     }, 10000);
 }
 
